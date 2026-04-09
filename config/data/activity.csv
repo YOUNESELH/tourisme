@@ -1,0 +1,36 @@
+city,activity_name,category,popularity_score,rating,best_time,season,activity id,price $,item_type
+Bangalore,Jardin botanique de Lalbagh,Nature,78,4.5,Après-midi,Hiver,6,36,activity
+Bangalore,Palais de Bangalore,Histoire,83,4.9,Soir,Mousson,7,28,activity
+Bangalore,Tour des pubs de MG Road,Nuit,85,4.7,Toute la journée,Mousson,8,31,activity
+Bangalore,Shopping à Commercial Street,Shopping,78,4.1,Soir,Été,9,58,activity
+Bangalore,Parc Cubbon,Nature,83,3.7,Toute la journée,Mousson,10,41,activity
+Delhi,Fort Rouge et son et lumière,Histoire,84,4.1,Soir,Hiver,11,45,activity
+Delhi,Shopping à Chandni Chowk,Shopping,84,5.0,Après-midi,Été,12,65,activity
+Delhi,Qutub Minar,Monument,79,4.1,Toute la journée,Toute l'année,13,66,activity
+Delhi,Dîner à Karim's,Gastronomie,93,4.5,Soir,Toute l'année,14,52,activity
+Delhi,India Gate et Rajpath,Promenade,83,4.7,Soir,Hiver,15,55,activity
+Hyderabad,Charminar et marché Laad,Monument,84,3.8,Toute la journée,Toute l'année,16,55,activity
+Hyderabad,Biryani Hyderabadi authentique,Gastronomie,86,3.8,Après-midi,Été,17,59,activity
+Hyderabad,Forteresse de Golconda,Histoire,81,3.6,Matin,Mousson,18,59,activity
+Hyderabad,Ramoji Film City,Divertissement,84,4.8,Matin,Mousson,19,56,activity
+Hyderabad,Shopping de perles,Shopping,90,3.9,Après-midi,Hiver,20,30,activity
+Kolkata,Victoria Memorial,Musée,83,4.6,Soir,Été,21,32,activity
+Kolkata,Pont Howrah,Monument,79,4.4,Soir,Hiver,22,25,activity
+Kolkata,Tour en tramway historique,Transport,72,3.8,Soir,Mousson,23,44,activity
+Kolkata,Dégustation de mishti doi,Gastronomie,94,4.8,Matin,Mousson,24,67,activity
+Kolkata,Marché du Nouvel An,Local,86,4.1,Toute la journée,Été,25,32,activity
+Mumbai,Croisière Gateway of India,Bateau,89,3.8,Soir,Hiver,26,41,activity
+Mumbai,Tour des studios Bollywood,Divertissement,92,4.0,Soir,Hiver,27,55,activity
+Mumbai,Grottes d'Elephanta,Histoire,84,3.8,Après-midi,Mousson,28,59,activity
+Mumbai,Marine Drive au coucher du soleil,Romantique,84,3.6,Soir,Hiver,29,30,activity
+Mumbai,Marché aux fleurs de Dadar,Local,73,4.3,Toute la journée,Toute l'année,30,34,activity
+Pune,Forteresse de Shaniwar Wada,Histoire,82,4.3,Toute la journée,Mousson,31,66,activity
+Pune,Aga Khan Palace,Histoire,75,4.6,Après-midi,Toute l'année,32,37,activity
+Pune,Randonnée au fort Sinhagad,Aventure,80,3.9,Toute la journée,Toute l'année,33,57,activity
+Pune,Street food de FC Road,Gastronomie,88,4.6,Après-midi,Mousson,34,67,activity
+Pune,Osho Ashram,Spiritualité,84,4.8,Toute la journée,Mousson,35,63,activity
+Surat,Shopping de diamants,Shopping,78,3.6,Toute la journée,Hiver,36,66,activity
+Surat,Musée Sardar Patel,Musée,71,4.4,Après-midi,Toute l'année,37,66,activity
+Surat,Jardin hollandais,Nature,84,4.2,Matin,Mousson,38,55,activity
+Surat,Dégustation de locho,Gastronomie,91,4.1,Après-midi,Été,39,32,activity
+Surat,Gopi Talav,Promenade,79,3.9,Matin,Hiver,40,46,activity

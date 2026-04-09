@@ -1,0 +1,131 @@
+City,Category,Hotel Name,Address,average price per night $,Country,Hotel ID,rating,popularity_score,item_type
+delhi,3 Star,Crowne Plaza Mayur Vihar,"13B, Mayur Vihar District Center, Delhi-110091 Delhi",150,India,15,3,81,hotels
+delhi,4 Star,HOLIDAYINN,"ASSET AREA-12, HOSPITALITY DISTRICT, AEROCITY",163,India,20,3,21,hotels
+delhi,5 Star,Hotel City Park,"KP Block,Pitampura",176,India,26,2,64,hotels
+delhi,3 Star,Hotel Holiday Inn,"Plot NO. 13A, Mayur Vihar District Center",189,India,30,4,20,hotels
+bangalore,4 Star,ALOFT BENGALURU CESSNA BUSINESS PARK,"Aloft Bengaluru Cessna Business Park ,Cessna Business Park , Sarjapur- Marathahalli Outer Ring Road. Kadubeesanahalli, Bellandur Post, Bengaluru- 560103, Karnataka ",202,India,2,4,12,hotels
+bangalore,5 Star,Radisson Bengaluru City Center,"No. 2, Gangadhar Chetty Road, Ulsoor, Bengaluru",215,India,72,1,23,hotels
+bangalore,3 Star,Royal Orchid Central ,No 47-1 Manipal Centre Dickenson Road ,228,India,77,5,95,hotels
+bangalore,4 Star,ST MARKS HOTEL PVT LTD,"41, St.mark's Road Bangalore",241,India,80,1,94,hotels
+mumbai,5 Star,Courtyard By Marriott Mumbai International Airport ( Unit of Kanakia Hotels And Resorts Pvt Ltd. ) ,"Courtyard By Marriott Mumbai International Airport ,CTS NO 215, Andheri Kurla Road, Andheri ( E), Mumbai Mumbai Mumbai Mumbai",254,India,13,3,11,hotels
+mumbai,3 Star,Fariyas Hotel Mumbai,"25, Off Arthur Bunder Road, Colaba",267,India,16,5,39,hotels
+mumbai,4 Star,Hotel Kohinoor Continental,"J B Nagar, Andheri Kurla Road, Andheri East, Mumbai ",280,India,32,3,65,hotels
+mumbai,5 Star,HOTEL SAHIL PVT. LTD.,"292, J. B. BEHRAM MARG, MUMBAI CENTRAL, ",293,India,23,5,11,hotels
+mumbai,3 Star,HOTEL TRANSIT PVT. LTD. (T24 RESIDENCY),"CHURCH ROAD, NEAR AIRPORT ROAD METRO STATION, MAROL, ANDHERI EAST, MUMBAI -400059",306,India,24,5,13,hotels
+mumbai,4 Star,Peninusla Grand Hotel,"Sakinaka Junction, Lokmanya Tilak Nagar, Andheri East, Mumbai, Maharashtra ",319,India,69,5,28,hotels
+mumbai,5 Star,Ramee Guestline Hotel,"Plot No.3, Kohinoor Road, Dadar (East), Mumbai - 400014",332,India,76,2,19,hotels
+mumbai,3 Star,Ramee Guestline Hotel,"462,A.b Nair Road, Juhu",345,India,76,2,23,hotels
+mumbai,4 Star,THE SHALIMAR HOTEL,"AUGUST KRANTI MARG, KEMPS CORNER, MUMBAI-400036",358,India,97,1,98,hotels
+mumbai,5 Star,"Trident, Bandra Kurla","C-56, 'G' Block, Bandra Kurla Complex, Mumbai ",371,India,121,3,14,hotels
+hyderabad,3 Star,Mercure Hyderabad KCP,"6-3-551, Banjara Hills Main Rd, Somajiguda, Hyderabad, Telangana 500082 HYDERABAD",384,India,59,5,28,hotels
+hyderabad,4 Star,Sitara,"Hotel Sitara, Ramojii Film City, Anajpur, RR District - 501512",397,India,85,3,75,hotels
+hyderabad,5 Star,The Golkonda Hotel,"The Golkonda Hyderabad Banjara Hills, Masab Tank, Hyderabad â€“ 500 028 Telangana, India Email : infothegolkondahotel.com Telephone : 91-40-66110101 Fax : 91-40-66110102 Toll Free : 1800 425 0202 Delhi Sales Office : 9133330344 Email : delhithegolkondahotel.com",410,India,107,1,89,hotels
+kolkata,3 Star,AAURIS-UNIT OF MODERN INNS PRIVATE LIMITED,"4 ROBINSON STREET, KOLKATA 700017",423,India,1,3,77,hotels
+kolkata,4 Star,ALTAIR(A UNIT OF AMBUJA REALTY DEVELOPMENT LTD),"ECOCENTRE, GROUND FLOOR LOBBY, 19TH, 20TH AND 21ST FLOOR, EM-4, EM BLOCK, SECTOR-V, SALT LAKE",436,India,4,1,32,hotels
+kolkata,5 Star,Hotel Monotel,"DM-2, Sector-V, Salt Lake, Beside Gate No. 4 of Wipro ",449,India,35,3,38,hotels
+kolkata,3 Star,HOTEL O2 OXYGEN,641 MONDALGANTHI RAMAKRISHNAPALLY VIP ROAD KAIKHALI KOPLKATA 700052,161,India,21,2,63,hotels
+kolkata,4 Star,HOTEL O2 OXYGEN,"641 MONDOL GANTHI RAMAKRISHNAPALLY , VIP ROAD , KAIKHALI, KOLKATA 700 052",174,India,21,5,29,hotels
+kolkata,5 Star,New Kenilworth Hotel Pvt. Ltd.,"1&2, Little Russel Street",187,India,63,3,23,hotels
+kolkata,3 Star,"THE ASTOR, KOLKATA","15, SHAKESPEARE SARANI, ",200,India,90,4,41,hotels
+kolkata,4 Star,THE SONNET,"BLOCK DD, PLOT NO-8, SECTOR-1, SALT LAKE, KOLKATA - 700 064.",213,India,98,5,34,hotels
+delhi,5 Star,Svelte Hotel And Personal Suites,"A-3, District Center, Select Citywalk, Saket",226,India,88,1,64,hotels
+mumbai,3 Star,IJB HOTELS PRIVATE LIMITED,"4277, I. B. PATEL ROAD, VILLAGE PAHADI, GOREGAON EAST",239,India,41,4,74,hotels
+delhi,4 Star,"AMBASSADOR, NEW DELHI",Sujan Singh Park Cornwallis Road Delhi,252,India,5,5,81,hotels
+delhi,5 Star,Hotel Seven Seas (a unit of Seven Seas Hospitality Pvt. Ltd.),"Plot no 12 Manglam Place, sector-3 rohini Delhi",265,India,36,1,42,hotels
+delhi,3 Star,Maidens Hotel,"7, Sham Nath Marg, Delhi",278,India,56,5,84,hotels
+delhi,4 Star,Park Plaza (A Unit of Mahagun Hotels Pvt Ltd),"Plot No.32, CBD Shahdara",291,India,68,4,44,hotels
+delhi,5 Star,The Claridges Hotel,"12, Dr APJ Abdul Kalam Road",304,India,105,3,97,hotels
+bangalore,3 Star,Clarks Exotica Resort and Spa ,"Swiss Town, Hollywood Junction, Sadahalli post, Devanahalli Road, Bengaluru-562 110",317,India,12,2,82,hotels
+bangalore,4 Star,Courtyard by Marriott by Trishul Buildtech and Infrastructures Private Limited,"Sy.No.55, BBMP Katha No. 165-55, Outer Ring Road, Nagawara Village, Kasaba Hobli, Bangalore North Bangalore",330,India,14,5,10,hotels
+bangalore,5 Star,HOTEL ROYAL ORCHID REGENTA,"No.1 GOLF AVENUE,ADJOINING KGA GOLF COURSE HAL AIRPORT ROAD",343,India,22,3,91,hotels
+bangalore,3 Star,Hyatt Bangalore,"No 1 slash 1, Swami Vivekananda Road, Next to MG Road, Ulsoor, Bangalore",356,India,39,4,22,hotels
+bangalore,4 Star,ITC Limited â€“ WelcomHotel Bengaluru,"46, Richmond Road, Near Hosmat Hospital, Bengaluru Bangalore Bangalore",369,India,44,5,9,hotels
+bangalore,5 Star,Le Meridien Bangalore,"28 Sankey Road, P.B.No. 174",382,India,55,1,42,hotels
+bangalore,3 Star,Palm Meadows Resort,"Ramagondanahalli, Airport Varthur Main road",395,India,66,1,77,hotels
+bangalore,4 Star,Sterlings Mac Hotel,"No. 134, Kodihalli, Hal Airport Road Bangalore Bangalore",408,India,86,4,76,hotels
+bangalore,5 Star,THE CHANCERY PAVILION (A UNIT OF ELIXIR ENTERPRISES AND HOTELS PRIVATE LIMITED),"135, RESIDENCY ROAD, BANGALORE - 560 025, KARNATAKA, INDIA",421,India,91,5,21,hotels
+bangalore,3 Star,Vivanta Bengalurul-Residency Road,The Indian Hotels Company Limited Residency Road Bangalore,434,India,125,1,60,hotels
+mumbai,4 Star,Hotel Marine Plaza,29 marine drive Mumbai,447,India,34,5,5,hotels
+mumbai,5 Star,Intercontinental Marine Drive,135 Netaji Subhash Road Churchgate Mumbai,159,India,50,4,79,hotels
+mumbai,3 Star,Ramada Plaza Palm Grove,Juhu Beach Juhu Mumbai,172,India,75,4,44,hotels
+mumbai,4 Star,SUN N SAND HOTEL,"39 Juhu Beach, Mumbai",185,India,81,1,87,hotels
+mumbai,5 Star,The Resort,"Aksa Beach Madh Marve Road, Malad West Mumbai 400095",198,India,116,4,75,hotels
+pune,3 Star,"Blue Diamond, Pune","11, Koregaon Road",211,India,9,2,23,hotels
+pune,4 Star,J W MARRIOTT,"Senapati Bapat Rd, Laxmi Society, Model Colony, Shivajinagar, Pune, Maharashtra 411053",224,India,51,5,46,hotels
+pune,5 Star,NOVOTEL HOTEL,"SURVEY NO-30.3, 31.1 AND 2A,VADGAON SHERI, NAGAR ROAD, VIMAN NAGAR, PUNE",237,India,61,2,89,hotels
+pune,3 Star,The Ritz Carlton Pune,"S.No.103, C.T.S.No. 1934 to 1943 Air Port Road, Yerwada, Pune City, Pune - 411 006 ",250,India,117,1,80,hotels
+hyderabad,4 Star,Marigold By GreenPark,"A Unit of Greenpark Hotels and Resorts Ltd., 7-1-25, Greenlands, Begumpet, Hyderabad- 500016",263,India,57,5,63,hotels
+hyderabad,5 Star,Marriott Executive Apartments,"Survey No 133, Level 9, SLN Terminus, Besides botanical gardens, Gachibowli, Hyderabad.",276,India,58,5,90,hotels
+hyderabad,3 Star,Radisson Blu Plaza Hotel Hyderabad Banjara Hills,"8-2-409, Rd No. 6, Banjara Hills, Hyderabad 500034, India",289,India,73,5,85,hotels
+hyderabad,4 Star,Radisson Hitec City Hyderabad,"Gachibowli - Miyapur Rd, Chhota Anjaiah Nagar, Gachibowli, Hyderabad, Telangana 500032",302,India,74,4,80,hotels
+hyderabad,5 Star,TAJ DECCAN,"Road No. 1, Banjara Hills, Hyderabad",315,India,89,4,75,hotels
+hyderabad,3 Star,"VIVANTA BY TAJ - BEGUMPET, HYDERABAD","1-10-147 & 148, MAYURI MARG, BEGUMPET, HYDERABAD",328,India,123,2,77,hotels
+kolkata,4 Star,ALTAIR (A UNIT OF CHOICEST ENTERPRISES LTD),"ECOCENTRE, GROUND FLOOR LOBBY, 19TH, 20TH AND 21ST FLOOR, EM-4, EM BLOCK, SECTOR-V, SALT LAKE Kolkata:-700091 ",341,India,3,3,5,hotels
+kolkata,5 Star,Hotel Hindusthan International ,"2351, AJC Bose Road, West Bengal ",354,India,29,4,23,hotels
+kolkata,3 Star,Mukti Projects Limited,"A UNIT OF MUKTI PROJECTS LTD , 17 GARCHA, 1ST LANE , Kolkata",367,India,60,5,34,hotels
+kolkata,4 Star,NOVOTEL KOLKATA HOTEL AND RESIDENCES,"CF 11 , ACTION AREA - 1C , NEW TOWN , RAJAR HAT ",380,India,62,2,12,hotels
+kolkata,5 Star,THE WESTIN KOLKATA RAJARHAT (UNIT OF SARGA HOTEL PVT. LTD.,"AAII CBD 2 NEW TOWN RAJARHAT , KOLKATA , WEST BENGAL700156",393,India,100,5,11,hotels
+kolkata,3 Star,ZONE BY THE PARK KOLKATA,"Plot NO.DG021, Premises No.39-1111, Action Area-I, New Town, Kolkata-700 156 Kolkata",406,India,127,3,78,hotels
+delhi,4 Star,ANDAZ DELHI ( UNIT OF JUNIPER HOTELS PRIVATE LIMITED),"ASSET-1, AEROCITY, IGI AIRPORT, NEW DELHI- 110037",419,India,6,3,90,hotels
+delhi,5 Star,Hotel Welcom Sheraton,"DISTRICT CENTRE , SAKET Delhi",432,India,38,3,52,hotels
+delhi,3 Star,ITC MAURYA,"DIPLOMATIC ENCLAVE, S.P. MARG Delhi Delhi Delhi",445,India,46,3,17,hotels
+delhi,4 Star,LE MERIDIEN NEW DELHI,"CJ INTERNATIONAL HOTELS LTD, 8, WINDSOR PLACE, JANPATH, NEW DELHI - 110001",157,India,54,5,37,hotels
+delhi,5 Star,SHANGRI-LA'S EROS HOTEL,19 ASHOKA ROAD CONNAUGHT PLACE ,170,India,78,2,59,hotels
+delhi,3 Star,"THE LEELA AMBIENCE CONVENTION HOTEL, DELHI","PLOT NO - 01, CBD SHAHDARA Delhi",183,India,95,1,81,hotels
+delhi,4 Star,"THE LEELA PALACE, NEW DELHI","The Leela Palace, Diplomatic Enclave, New Delhi ",196,India,96,5,74,hotels
+delhi,5 Star,The Oberoi New Delhi,"Dr. Zakir Hussain Marg, New Delhi-110003, India Delhi",209,India,112,2,13,hotels
+delhi,3 Star,"The Oberoi, New Delhi",Dr. Zakir Hussain Marg Delhi Delhi,222,India,114,3,83,hotels
+bangalore,4 Star,Bengaluru Marriott Hotel Whitefield Unit Of Chalet Hotels Limited,"No 75, EPIP Area, Whitefield Bangalore",235,India,8,3,46,hotels
+bangalore,5 Star,Golden Palms Hotel Spa,"Golden Palms Hotel & Spa, No 31, 32 , Golden Palms Avenue, Nagarur Village , off Tumkur Road , Nelamangala , Bangalore - 562123",248,India,18,3,5,hotels
+bangalore,3 Star,Hotel Hilton(A Unit of prestige Hospitality Ventures Limited),Kensington Ulsoor Bangalore,261,India,28,4,64,hotels
+bangalore,4 Star,ITC GARDENIA,"NO.1, RESIDENCY ROAD Bangalore",274,India,42,4,99,hotels
+bangalore,5 Star,ITC Windsor,"No.25 , golf course road, Bangalore, Karnataka",287,India,49,4,45,hotels
+bangalore,3 Star,radisson blu bengaluru outer ring road,"90-4 Marathahalli, Outer Ring Road,",300,India,128,1,6,hotels
+bangalore,4 Star,Sheraton Grand Bangalore,"26- 1, Dr Rajkumar Road, Brigade Gateway, Malleswaram - Rajajinagar Bangalore",313,India,84,2,62,hotels
+bangalore,5 Star,SHERATON GRAND BENGALURU WHITEFIELD HOTEL CONVENTION CENTER,"Prestige Shantiniketan Hoodi, Whitefield",326,India,79,3,75,hotels
+bangalore,3 Star,"Taj MG Road, Bengaluru","413 , Mahatma Gandhi Road Bengaluru - 560 001, Karnataka. Bangalore",339,India,103,4,66,hotels
+bangalore,4 Star,"Taj West End, Bangalore",Race Course Road,352,India,104,2,55,hotels
+bangalore,5 Star,The Den Bengaluru,"ITPL Main Road, Whitefield",365,India,106,2,65,hotels
+bangalore,3 Star,THE INDIAN HOTELS COMPANY LIMITED ,"2275 TUMKUR ROAD, YESHWANTPUR, ",378,India,93,1,52,hotels
+bangalore,4 Star,The Leela Palace Bengaluru (Schloss Bangalore Private Limited),"23 Old Airport Road The Leela Palace Kodihalli Bangaluru Karnataka, 560008",391,India,109,4,28,hotels
+bangalore,5 Star,The Oberoi Bangalore,39 Mahatma Gandhi Road Banglore-560001 ,404,India,110,2,89,hotels
+bangalore,3 Star,"The Zuri Whitefield, Bengaluru (Unit of Zuri Hospitality Private Limited)","No. 244, Hoody Village, Rajapalaya, ITPL Road, Whitefield, Bengaluru - 560048",417,India,120,3,26,hotels
+bangalore,4 Star,Vivanta Bengaluru Whitefield,"Whitefield Main Road, ITPB, Whitefield Bangaluru",430,India,124,1,57,hotels
+bangalore,5 Star,Vivanta bt Taj-Yeshwantpur,"No. 2275, (Plot No.21724) Tumkur Road, Yeshwantpur ",443,India,126,5,64,hotels
+mumbai,3 Star,Chalet Hotels Pvt Ltd,"Four Points by Sheraton Navi Mumbai, Plot No. 39-1 6 to 15 Sector 30 A Vashi, Navi Mumbai,",155,India,11,4,12,hotels
+mumbai,4 Star,Four Seasons Hotel - Mumbai (Provenance Land Private Ltd),"Plot No. 1-136, Dr E.Moses Road, Near Jijamata Nagar, Worli, Mumbai Mumbai Mumbai",168,India,17,2,86,hotels
+mumbai,5 Star,Hilton Mumbai International Airport,"Sahar Airport Road, Andheri (East)",181,India,25,4,67,hotels
+mumbai,3 Star,Hotel ITC Grand Central,"287, Babasaheb Ambedkar Road Parel Mumbai",194,India,31,4,6,hotels
+mumbai,4 Star,Hotel Leelaventure Ltd,"The Leela, Sahar, Andheri East, Mumbai 400 059",207,India,33,2,87,hotels
+mumbai,5 Star,Hyatt Regency Mumbai,"Sahar Airport Road,Andheri (East) Mumbai 400099",220,India,40,1,52,hotels
+mumbai,3 Star,ITC Maratha,"Sahar Road, Andheri (East), Mumbai 400 099",233,India,47,3,55,hotels
+mumbai,4 Star,JW MARRIOTT HOTEL,"JW MARRIOTT HOTEL, JUHU TARA ROAD, JUHU",246,India,52,3,72,hotels
+mumbai,5 Star,JW Marriott Hotel Mumbai Sahar,"Building No. 2, Plot bearing No. 1483 D of village Marol, Andheri East, Mumbai - 400099",259,India,53,3,62,hotels
+mumbai,3 Star,Novotel Mumbai Juhu Beach,"Balraj Sahani Marg, Juhu Beach, Juhu",272,India,64,1,12,hotels
+mumbai,4 Star,Sahara Star,"Opp Domestic Airport, Off. Western Express Highway, Vile Parle(East) Mumbai - 400099",285,India,82,2,95,hotels
+mumbai,5 Star,Taj Lands End,"B.J. Road Band Stand, Bandra (West) Mumbai",298,India,102,5,26,hotels
+mumbai,3 Star,The Lalit Mumbai,"The Lalit Mumbai (An enterprise of Bharat Hotels Limited) Sahar Airport Road, Andheri (East) ",311,India,108,5,39,hotels
+mumbai,4 Star,"The Oberoi, Mumbai",Nariman Point Mumbai Mumbai,324,India,113,2,65,hotels
+mumbai,5 Star,"The Taj Mahal Palace, Mumbai","Apollo Bunder, Mumbai",337,India,118,2,15,hotels
+mumbai,3 Star,The Westin Mumbai Garden City,"Oberoi Garden City, International Business Park, Off Western Express Highway, Goregaon (East) Mumbai",350,India,119,3,91,hotels
+mumbai,4 Star,"Trident, Nariman Point",Nariman Point Mumbai,363,India,122,1,78,hotels
+pune,5 Star,Hotel Conrad,"S.No.468, Hissa No. A of Pune City, C.T.S. No. 2F, Situated At 7-Mangaldas Road, Pune - 411001 Pune",376,India,27,2,8,hotels
+pune,3 Star,Sheraton Grand,"100-101, RBM Road, Pune",389,India,83,2,78,hotels
+hyderabad,4 Star,APEEJAY SURRENDRA PARK HOTELS LTD,"The Park Hotel, 22 Rajbhavan Road Somajiguda,",402,India,7,4,58,hotels
+hyderabad,5 Star,Hotel Taj Krishna,"Road No.1, Banjara Hills, Hyderabad",415,India,37,2,58,hotels
+hyderabad,3 Star,ITC Limited- ITC Kohenur,"Plot no. 5, Hyderabad Knowledge City, Raidurg, Near Madhapur, Oppo, Inorbit Mall, Hyderabad Hyderabad",428,India,45,5,62,hotels
+hyderabad,4 Star,Park Hyatt Hyderabad,"Plot No 2&3, Sy No 403, H.No 8-2-12064201 to 4 & 8-2-1206431 to 3. Road No 2, Banjarahills, Hyderabad",441,India,67,3,64,hotels
+hyderabad,5 Star,THE WESTIN HYDERABAD MINDSPACE UNIT OF CHALET HOTELS PRIVATE LIMITED,"Building No 15, Survey No 64 PART, APIIC Software Layout, K Raheja IT Park, Mindspace, Madhapur ",153,India,99,3,100,hotels
+hyderabad,3 Star,TRIDENT HYDERABAD,"SURVEY NO.64, BESIDES SHILPAKALAVEDIKA, SHILPARAMAM, MADHAPUR, HYDERABAD-500081",166,India,101,5,93,hotels
+kolkata,4 Star,ITC LIMITED,"JBS HALDANE AVENUE, KOLKATA - 700 046",179,India,43,2,51,hotels
+kolkata,5 Star,ITC Royal Bengal,"1, JBS Haldane Avenue, Opposite Science City, Kolkata- 700046",192,India,48,2,62,hotels
+kolkata,3 Star,THE LALIT GREAT EASTERN HOTEL KOLKATA (APOLLO ZIPPER INDIA LTD),"18, HEMANTA BASU SARANI KOLKATA 700069",205,India,94,4,55,hotels
+kolkata,4 Star,The Oberoi Grand,15 Jawaharlal nehru road ,218,India,111,3,77,hotels
+kolkata,5 Star,The Park Kolkata,17 Park Street,231,India,115,5,19,hotels
+surat,3 Star,COURTYARD BY MARRIOTT (A Unit of A unit of Gujarat JHM Hotels Limited),"Plot X2, Sub Plot 19, GIDC Icchapore, Village Bhatpore",244,India,10,4,13,hotels
+surat,4 Star,ORANGE MEGASTRUCTURES LLP,"Plot No.112, Town Planning Scheme No.7, Vesu-Magdalla Circle, Near City plus Multiplex, Dumas Road, Surat",257,India,65,3,10,hotels
+surat,5 Star,Surat Marriott Hotel (a unit of Gujarat JHM Hotels Ltd).,Ambica Niketan Athwa Lines,270,India,87,1,80,hotels
+surat,3 Star,THE GRAND BHAGWATI THE UNIT OF ORANGE MAGASTRUCTURE L.L.P,"86-A R.S. 32-1 PAIKI - 2. T.P. -7, FLAT NO. 112, SACHIN - MAGDALLA ROAD, O.N.G.C. CIRCLE,BEHIND CITY PLUS THEATRE, MAGDALLA, SURAT-395007",283,India,92,5,31,hotels
+bangalore,4 Star,Grand Mercure Bengaluru at Gopalan Mall,"Grand Mercure Bengaluru at Gopalan Mall, Unit of Gopalan Enterprises India Pvt. Ltd. Opp. RMZ infinity, Swamy Vivekananda Road, Bengaluru- 560093",296,India,19,4,86,hotels
+mumbai,5 Star,RADISSON MUMBAI ANDHERI MIDC,"X-22, MIDC CENTRAL ROAD, ANDHERI EAST, MUMBAI - 400 093",309,India,70,1,9,hotels
+kolkata,3 Star,Raajkutir IHCL SeleQtions,"89C MOULANA ABUL KALAM AZAD SARANI , BLOCK 1 , KOLKATA - 700 054",322,India,71,4,80,hotels

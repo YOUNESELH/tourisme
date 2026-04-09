@@ -1,0 +1,260 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Mes Recommandations - TravelGuide{% endblock %}
+
+{% block content %}
+<!-- HERO HEADER with travel image -->
+<div class="relative overflow-hidden text-white" style="background-image: linear-gradient(135deg, rgba(2,6,23,0.45), rgba(3,105,161,0.25)), url('{% static 'imgs/travel-destination.jpg' %}'); background-size: cover; background-position: center;">
+    <div class="absolute inset-0 bg-black/25"></div>
+    <div class="relative z-10 py-24 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow-lg">Vos Recommandations Personnalisées</h1>
+            <p class="text-xl text-white/90 font-medium">
+                Basé sur votre budget de <strong class="text-white bg-white/20 px-2 py-0.5 rounded">{{ user_pref.budget }}$</strong>
+                et vos goûts pour la cuisine <strong class="text-white bg-white/20 px-2 py-0.5 rounded">{{ user_pref.food_type }}</strong>
+            </p>
+            <div class="mt-8">
+                <a href="{% url 'user_preferences' %}" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-xl backdrop-blur-md border border-white/30 transition-all font-medium">
+                    Modifier mes préférences
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 py-12 -mt-10 relative z-20">
+    
+    <!-- Filtre Mobilité (Carte Glassmorphism) -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 mb-16 border border-gray-100">
+        <div class="flex items-center gap-2 mb-4">
+            <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">Mobilité Locale</h3>
+        </div>
+        
+        <form id="mobility-filter" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+                <label class="block text-xs font-bold uppercase text-gray-500 mb-2 ml-1">Ville</label>
+                <div class="relative">
+                    <select id="mobility-city" class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer">
+                        <option value="">Choisir une ville</option>
+                        {% if cities %}
+                            {% for c in cities %}
+                                <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        {% endif %}
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase text-gray-500 mb-2 ml-1">Application de transport</label>
+                <div class="relative">
+                    <select id="mobility-app" class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer">
+                        <option value="">Choisir une app</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a id="mobility-open" href="#" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-colors shadow-lg shadow-blue-500/30">
+                    Ouvrir le site officiel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- HÔTELS SUGGÉRÉS -->
+    <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="bg-blue-100 p-2.5 rounded-xl text-blue-600">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Hôtels suggérés par notre IA</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for hotel in hotels %}
+            <div class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                <div class="relative h-64 overflow-hidden">
+                    {% if hotel.image_url %}
+                    <img src="{{ hotel.image_url }}" alt="{{ hotel.name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center text-6xl">🏨</div>
+                    {% endif %}
+                    
+                    <!-- Badge Match -->
+                    <div class="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                        Match : {{ hotel.similarity|floatformat:0 }}%
+                    </div>
+                </div>
+                
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 line-clamp-1">{{ hotel.name }}</h3>
+                    <p class="text-gray-500 mb-4 flex items-center gap-1.5 text-sm">
+                        <svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        {{ hotel.city }}
+                    </p>
+                    
+                    <div class="flex justify-between items-end mt-auto pt-4 border-t border-gray-50">
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase">Prix</p>
+                            <p class="text-xl font-bold text-gray-900">${{ hotel.price }}<span class="text-sm text-gray-400 font-normal">/nuit</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-400 font-bold uppercase">Note</p>
+                            <div class="flex items-center gap-1 text-amber-400 font-bold">
+                                {{ hotel.rating }} <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'destination_detail' hotel.id %}" class="mt-4 w-full block text-center bg-gray-50 hover:bg-blue-50 text-blue-600 font-bold py-3 rounded-xl transition-colors border border-gray-100 hover:border-blue-100">
+                        Voir détails
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- RESTAURANTS -->
+    <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="bg-orange-100 p-2.5 rounded-xl text-orange-600">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Restaurants selon vos goûts</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for restau in restaurants %}
+            <div class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border-l-4 border-l-amber-400 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                <div class="relative h-56 overflow-hidden">
+                    {% if restau.image %}
+                    <img src="{{ restau.image.url }}" alt="{{ restau.name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-orange-50 to-yellow-50 flex items-center justify-center text-5xl">🍽️</div>
+                    {% endif %}
+                </div>
+                
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ restau.name }}</h3>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-cyan-100 text-cyan-800 px-2.5 py-0.5 rounded-md text-xs font-bold">{{ restau.food_type }}</span>
+                        <div class="flex items-center text-amber-500 text-sm font-bold">
+                            {{ restau.rating }}/5 <svg class="w-3 h-3 ml-0.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">{{ restau.address }}</p>
+                    <p class="font-bold text-emerald-600">{{ restau.price }}$ <span class="text-gray-400 font-normal text-xs">prix moyen</span></p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
+                <p class="text-gray-500 font-medium">Aucun restaurant trouvé. Veuillez ajouter des restaurants dans l'admin.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ACTIVITÉS -->
+    <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="bg-purple-100 p-2.5 rounded-xl text-purple-600">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Activités recommandées</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for activity in activities %}
+            <div class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border-l-4 border-l-cyan-400 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                <div class="relative h-56 overflow-hidden">
+                    {% if activity.image %}
+                    <img src="{{ activity.image.url }}" alt="{{ activity.name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-green-50 to-cyan-50 flex items-center justify-center text-5xl">🎯</div>
+                    {% endif %}
+                </div>
+                
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{ activity.name }}</h3>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md text-xs font-bold">{{ activity.category }}</span>
+                        <div class="flex items-center text-cyan-600 text-sm font-bold">
+                            {{ activity.rating }}/5 <svg class="w-3 h-3 ml-0.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 flex items-center gap-1">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        {{ activity.city }}
+                    </p>
+                    <p class="font-bold text-gray-900">${{ activity.price }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
+                <p class="text-gray-500 font-medium">Aucune activité trouvée. Veuillez ajouter des activités dans l'admin.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS MOBILITÉ -->
+<script>
+    // Charger la carte d'apps passée par la vue
+    // 'safe' est utilisé pour éviter l'échappement par défaut de Django si mobility_json est déjà du JSON valide
+    // Si mobility_json est une chaîne JS échappée par Django, 'escapejs' est correct.
+    const mobilityMap = JSON.parse('{{ mobility_json|escapejs }}' || '{}');
+
+    const citySel = document.getElementById('mobility-city');
+    const appSel = document.getElementById('mobility-app');
+    const openBtn = document.getElementById('mobility-open');
+
+    function populateAppsForCity(city) {
+        // effacer options
+        appSel.innerHTML = '<option value="">Choisir une app</option>';
+        if (!city) return;
+        const apps = mobilityMap[city] || [];
+        apps.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a.official_website || '';
+            opt.textContent = a.name;
+            appSel.appendChild(opt);
+        });
+    }
+
+    if (citySel) {
+        citySel.addEventListener('change', (e) => {
+            populateAppsForCity(e.target.value);
+            openBtn.href = '#';
+        });
+    }
+
+    if (appSel) {
+        appSel.addEventListener('change', (e) => {
+            const url = e.target.value;
+            openBtn.href = url || '#';
+        });
+    }
+
+    // initialisation si une ville est présélectionnée
+    if (citySel && citySel.value) populateAppsForCity(citySel.value);
+</script>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Mes Préférences - TravelGuide{% endblock %}
+
+{% block content %}
+<!-- FOND DE PAGE AVEC DÉGRADÉ -->
+<div class="min-h-screen bg-gray-50 py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden flex items-center justify-center">
+    
+    <!-- Éléments décoratifs d'arrière-plan -->
+    <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl mix-blend-multiply animate-blob"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl mix-blend-multiply animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-32 left-1/2 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl mix-blend-multiply animate-blob animation-delay-4000"></div>
+
+    <!-- CARTE PRINCIPALE -->
+    <div class="max-w-lg w-full relative z-10">
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/50 p-8 sm:p-10 transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
+            
+            <!-- En-tête -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 text-blue-600 mb-6 shadow-sm">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight mb-2">
+                    Personnalisez votre voyage
+                </h2>
+                <p class="text-gray-500 text-lg">
+                    Dites-nous ce que vous aimez pour mettre à jour vos recommandations.
+                </p>
+            </div>
+            
+            <!-- Formulaire -->
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Type de Cuisine -->
+                <div class="space-y-2">
+                    <label for="{{ form.food_type.id_for_label }}" class="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                        Quel type de cuisine préférez-vous ?
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <!-- On applique des classes Tailwind directement sur le widget via Django ou via un wrapper div si le widget ne le permet pas facilement. 
+                             Ici, j'assume que le widget rend un input/select standard. Pour forcer le style, on peut utiliser du CSS ou ajouter des attributs dans forms.py.
+                             Alternativement, si vous ne pouvez pas toucher forms.py, voici une astuce CSS en bas. -->
+                        <div class="tailwind-input-wrapper">
+                            {{ form.food_type }}
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 italic">Ex: Indien, Français, Marocain, etc.</p>
+                </div>
+
+                <!-- Catégorie Hôtel -->
+                <div class="space-y-2">
+                    <label for="{{ form.hotel_category.id_for_label }}" class="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                        Catégorie d'hôtel souhaitée
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div class="tailwind-input-wrapper">
+                            {{ form.hotel_category }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget -->
+                <div class="space-y-2">
+                    <label for="{{ form.budget.id_for_label }}" class="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                        Votre budget maximum ($)
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-400 font-bold group-focus-within:text-blue-500 transition-colors">$</span>
+                        </div>
+                        <div class="tailwind-input-wrapper">
+                            {{ form.budget }}
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 italic">Entrez votre budget par nuit</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-6 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/40 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Enregistrer
+                    </button>
+                    
+                    <a href="{% url 'recommendations' %}" class="flex-none bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3.5 px-6 rounded-xl border border-gray-200 hover:border-gray-300 transition-colors duration-300 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Retour
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- STYLES POUR LES CHAMPS DJANGO (Si vous ne pouvez pas ajouter de classes dans forms.py) -->
+<style>
+    /* Ciblage des inputs générés par Django à l'intérieur de notre wrapper */
+    .tailwind-input-wrapper input,
+    .tailwind-input-wrapper select {
+        width: 100%;
+        padding-top: 0.75rem; /* py-3 */
+        padding-bottom: 0.75rem;
+        padding-left: 2.5rem; /* pl-10 (espace pour l'icône) */
+        padding-right: 1rem; /* pr-4 */
+        background-color: #f9fafb; /* bg-gray-50 */
+        border: 1px solid #e5e7eb; /* border-gray-200 */
+        border-radius: 0.75rem; /* rounded-xl */
+        font-size: 0.875rem; /* text-sm */
+        font-weight: 500;
+        color: #374151; /* text-gray-700 */
+        transition: all 0.2s;
+        outline: none;
+    }
+
+    .tailwind-input-wrapper input:focus,
+    .tailwind-input-wrapper select:focus {
+        border-color: #3b82f6; /* border-blue-500 */
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); /* ring-blue-500/20 */
+        background-color: #ffffff;
+    }
+
+    /* Animation subtile pour le fond */
+    @keyframes blob {
+        0% { transform: translate(0px, 0px) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+        100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
+{% endblock %}

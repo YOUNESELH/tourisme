@@ -1,0 +1,440 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Assistant Chatbot - TravelGuide{% endblock %}
+
+{% block content %}
+<div class="min-h-screen gradient-hero py-8 px-4">
+    <div class="max-w-5xl mx-auto">
+        <!-- Chat Container -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="height: calc(100vh - 8rem);">
+            
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-white text-xl font-bold">Assistant TravelGuide IA</h1>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></span>
+                            <span class="text-blue-100 text-sm">En ligne - Toujours disponible</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'destinations' %}" class="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 text-white font-medium backdrop-blur-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Retour
+                </a>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-y-auto p-6 bg-gradient-to-br from-gray-50 to-blue-50/30" id="chatMessages">
+                
+                <!-- Welcome Message -->
+                <div class="flex gap-4 mb-6 animate-fade-in">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 max-w-2xl">
+                        <div class="bg-white rounded-2xl rounded-tl-sm px-5 py-4 shadow-md border border-blue-100">
+                            <p class="text-gray-800 leading-relaxed">
+                                Bonjour <strong>{{ user.first_name|default:"voyageur" }}</strong> ! 👋
+                            </p>
+                            <p class="text-gray-700 mt-2 leading-relaxed">
+                                Je suis votre assistant virtuel TravelGuide. Je peux vous aider avec toutes vos questions concernant :
+                            </p>
+                            
+                            <!-- Services Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                                <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer" onclick="sendQuickMessage('Recommander des hôtels')">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Hôtels</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Trouvez l'hébergement parfait</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-cyan-50 rounded-lg hover:bg-cyan-100 transition-colors cursor-pointer" onclick="sendQuickMessage('Trouver des restaurants')">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Restaurants</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Découvrez la gastronomie locale</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors cursor-pointer" onclick="sendQuickMessage('Activités touristiques')">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Activités</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Explorez les attractions</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors cursor-pointer" onclick="sendQuickMessage('Informations destinations')">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Destinations</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Infos sur les villes</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-2 block">Maintenant</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chat Input -->
+            <div class="bg-white border-t border-gray-200 p-4">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Quick Suggestions -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button onclick="sendQuickMessage('Hôtels à Delhi')" class="px-3 py-1.5 bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-full text-xs font-medium transition-colors border border-gray-200 hover:border-blue-300">
+                            Hôtels à Delhi
+                        </button>
+                        <button onclick="sendQuickMessage('Restaurants végétariens')" class="px-3 py-1.5 bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-full text-xs font-medium transition-colors border border-gray-200 hover:border-blue-300">
+                            Restaurants végétariens
+                        </button>
+                        <button onclick="sendQuickMessage('Budget voyage')" class="px-3 py-1.5 bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-full text-xs font-medium transition-colors border border-gray-200 hover:border-blue-300">
+                            Budget voyage
+                        </button>
+                        <button onclick="sendQuickMessage('Meilleure saison')" class="px-3 py-1.5 bg-gray-100 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-full text-xs font-medium transition-colors border border-gray-200 hover:border-blue-300">
+                            Meilleure saison
+                        </button>
+                    </div>
+
+                    <!-- Input Form -->
+                    <div class="flex gap-3">
+                        <div class="flex-1 relative">
+                            <input 
+                                type="text" 
+                                id="chatInput"
+                                placeholder="Posez votre question sur les hôtels, restaurants, activités..."
+                                class="w-full px-5 py-3.5 pr-12 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all text-gray-800 placeholder-gray-400"
+                                autocomplete="off"
+                            >
+                            <button class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <button 
+                            onclick="sendMessage()"
+                            class="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:scale-105 flex items-center gap-2"
+                        >
+                            <span class="hidden sm:inline">Envoyer</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mt-2 text-center">
+                        💡 Astuce : Soyez précis dans vos questions pour obtenir les meilleures recommandations
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Info Cards Below Chat -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <div class="bg-white rounded-xl p-4 shadow-md border border-blue-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900">Réponses Rapides</h3>
+                </div>
+                <p class="text-sm text-gray-600">Obtenez des réponses instantanées à vos questions 24/7</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-100 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900">IA Intelligente</h3>
+                </div>
+                <p class="text-sm text-gray-600">Recommandations personnalisées basées sur vos préférences</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 shadow-md border border-purple-100">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900">Guide Complet</h3>
+                </div>
+                <p class="text-sm text-gray-600">Informations détaillées sur toutes les destinations</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fade-in 0.4s ease-out;
+    }
+
+    #chatMessages::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #chatMessages::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+    }
+
+    #chatMessages::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+
+    #chatMessages::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+</style>
+
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+
+    // Knowledge base
+    const knowledgeBase = {
+        hotels: [
+            "🏨 Nous avons une sélection d'hôtels de luxe et économiques partout en Inde. Les prix varient de 20€ à 300€+ par nuit selon le standing.",
+            "🏨 Tous nos hôtels sont vérifiés et notés par de vrais voyageurs. Vous pouvez filtrer par note, prix, et équipements.",
+            "🏨 Pour réserver un hôtel, rendez-vous sur notre page <a href='{% url 'destinations' %}' class='text-blue-600 hover:underline font-medium'>Destinations</a> et utilisez les filtres."
+        ],
+        restaurants: [
+            "🍽️ L'Inde offre une cuisine extraordinaire ! Du nord au sud, chaque région a ses spécialités uniques.",
+            "🍽️ Nous recommandons des restaurants pour tous les budgets. Filtrez par type de cuisine, prix, et localisation.",
+            "🍽️ Consultez notre section <a href='{% url 'destinations' %}' class='text-blue-600 hover:underline font-medium'>Restaurants</a> pour voir les meilleures tables."
+        ],
+        activites: [
+            "🎭 L'Inde regorge d'activités : visites culturelles, temples, palais, plages, treks dans l'Himalaya...",
+            "🎭 Les incontournables : Taj Mahal (Agra), Fort d'Amber (Jaipur), backwaters (Kerala), plages de Goa.",
+            "🎭 Nous organisons des tours avec des guides locaux certifiés pour une expérience authentique."
+        ],
+        destinations: {
+            delhi: "🏛️ Delhi : La capitale millénaire mélange histoire moghole et modernité. À voir : Qutub Minar, Fort Rouge, India Gate, Jama Masjid.",
+            jaipur: "🏰 Jaipur (La Ville Rose) : Palais somptueux, forts majestueux. À voir : Hawa Mahal, City Palace, Fort d'Amber.",
+            mumbai: "🌆 Mumbai : Capitale économique et cœur de Bollywood. À voir : Gateway of India, Marine Drive, quartier de Colaba.",
+            goa: "🏖️ Goa : Plages paradisiaques, vie nocturne animée, influence portugaise. À voir : Plage de Palolem, Old Goa, marchés.",
+            kerala: "🌴 Kerala : Les backwaters, plantations de thé, ayurveda. À voir : Alleppey, Munnar, Kochi.",
+            agra: "🕌 Agra : Le Taj Mahal, l'une des sept merveilles du monde. À voir : Fort d'Agra, Fatehpur Sikri."
+        },
+        budget: [
+            "💰 Budget petit : 25-40€/jour (guesthouses, street food, transports locaux)",
+            "💰 Budget moyen : 50-100€/jour (hôtels 3★, restaurants, tours organisés)",
+            "💰 Budget confort : 100€+/jour (hôtels 4-5★, restaurants gastronomiques, chauffeur privé)"
+        ],
+        transport: [
+            "🚗 Transports en Inde : trains (très étendu et économique), vols domestiques, taxis/Uber, rickshaws.",
+            "🚂 Les trains indiens sont une expérience unique ! Réservez en classe AC pour plus de confort.",
+            "✈️ Pour les longues distances, les vols domestiques sont abordables avec IndiGo, SpiceJet, Air India."
+        ]
+    };
+
+    // Get bot response
+    function getBotResponse(message) {
+        const msg = message.toLowerCase();
+        
+        // Hotels
+        if (msg.includes('hotel') || msg.includes('hébergement') || msg.includes('dormir') || msg.includes('loger')) {
+            return knowledgeBase.hotels[Math.floor(Math.random() * knowledgeBase.hotels.length)];
+        }
+        
+        // Restaurants
+        if (msg.includes('restaurant') || msg.includes('manger') || msg.includes('cuisine') || msg.includes('gastronomie') || msg.includes('végétarien')) {
+            return knowledgeBase.restaurants[Math.floor(Math.random() * knowledgeBase.restaurants.length)];
+        }
+        
+        // Activities
+        if (msg.includes('activité') || msg.includes('visiter') || msg.includes('faire') || msg.includes('attraction') || msg.includes('touris')) {
+            return knowledgeBase.activites[Math.floor(Math.random() * knowledgeBase.activites.length)];
+        }
+        
+        // Destinations
+        if (msg.includes('delhi')) return knowledgeBase.destinations.delhi;
+        if (msg.includes('jaipur')) return knowledgeBase.destinations.jaipur;
+        if (msg.includes('mumbai') || msg.includes('bombay')) return knowledgeBase.destinations.mumbai;
+        if (msg.includes('goa')) return knowledgeBase.destinations.goa;
+        if (msg.includes('kerala')) return knowledgeBase.destinations.kerala;
+        if (msg.includes('agra') || msg.includes('taj')) return knowledgeBase.destinations.agra;
+        
+        if (msg.includes('destination') || msg.includes('ville') || msg.includes('où')) {
+            const cities = Object.values(knowledgeBase.destinations);
+            return cities[Math.floor(Math.random() * cities.length)];
+        }
+        
+        // Budget
+        if (msg.includes('prix') || msg.includes('budget') || msg.includes('coût') || msg.includes('tarif') || msg.includes('cher')) {
+            return knowledgeBase.budget.join('<br>');
+        }
+        
+        // Transport
+        if (msg.includes('transport') || msg.includes('train') || msg.includes('vol') || msg.includes('taxi') || msg.includes('déplac')) {
+            return knowledgeBase.transport[Math.floor(Math.random() * knowledgeBase.transport.length)];
+        }
+        
+        // Preferences
+        if (msg.includes('préférence') || msg.includes('personnalis') || msg.includes('recommand')) {
+            return "⚙️ Personnalisez vos recommandations en renseignant <a href='{% url 'user_preferences' %}' class='text-blue-600 hover:underline font-medium'>vos préférences</a>. Notre IA vous proposera des suggestions adaptées à vos goûts !";
+        }
+        
+        // Season/Weather
+        if (msg.includes('saison') || msg.includes('quand') || msg.includes('météo') || msg.includes('climat')) {
+            return "🌞 Meilleure période : Octobre à Mars (climat agréable). Évitez Juin-Septembre (mousson) sauf pour le Kerala. Avril-Mai peut être très chaud (40°C+).";
+        }
+        
+        // Greetings
+        if (msg.includes('bonjour') || msg.includes('salut') || msg.includes('hello') || msg.includes('hey') || msg.includes('coucou')) {
+            return "Bonjour {{ user.first_name|default:'voyageur' }} ! 😊 Comment puis-je vous aider à planifier votre voyage en Inde aujourd'hui ?";
+        }
+        
+        // Thanks
+        if (msg.includes('merci') || msg.includes('thanks')) {
+            return "Avec grand plaisir ! 🙏 N'hésitez pas si vous avez d'autres questions. Bon voyage ! ✈️";
+        }
+        
+        // Default
+        return "Je peux vous aider avec :<br><br>🏨 <strong>Hôtels</strong> - Trouvez l'hébergement idéal<br>🍽️ <strong>Restaurants</strong> - Découvrez la gastronomie<br>🎭 <strong>Activités</strong> - Explorez les attractions<br>📍 <strong>Destinations</strong> - Infos sur les villes<br>💰 <strong>Budget</strong> - Estimez vos dépenses<br>🚂 <strong>Transports</strong> - Organisez vos déplacements<br><br>Posez-moi une question !";
+    }
+
+    // Add message
+    function addMessage(text, isUser) {
+        const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        
+        const messageHTML = `
+            <div class="flex gap-4 mb-6 ${isUser ? 'justify-end' : ''} animate-fade-in">
+                ${!isUser ? `
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                </div>
+                ` : ''}
+                <div class="flex-1 max-w-2xl ${isUser ? 'flex flex-col items-end' : ''}">
+                    <div class="bg-${isUser ? 'gradient-to-r from-blue-600 to-cyan-600 text-white' : 'white border border-blue-100'} rounded-2xl ${isUser ? 'rounded-tr-sm' : 'rounded-tl-sm'} px-5 py-4 shadow-md">
+                        <p class="${isUser ? 'text-white' : 'text-gray-800'} leading-relaxed">${text}</p>
+                    </div>
+                    <span class="text-xs text-gray-500 mt-2 block">${time}</span>
+                </div>
+                ${isUser ? `
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+        chatMessages.insertAdjacentHTML('beforeend', messageHTML);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Show typing indicator
+    function showTyping() {
+        const typingHTML = `
+            <div id="typing-indicator" class="flex gap-4 mb-6 animate-fade-in">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <div class="bg-white rounded-2xl rounded-tl-sm px-5 py-4 shadow-md border border-blue-100">
+                    <div class="flex gap-2">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+                        <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        chatMessages.insertAdjacentHTML('beforeend', typingHTML);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTyping() {
+        const typing = document.getElementById('typing-indicator');
+        if (typing) typing.remove();
+    }
+
+    // Send message
+    function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+        
+        addMessage(message, true);
+        chatInput.value = '';
+        
+        showTyping();
+        
+        setTimeout(() => {
+            removeTyping();
+            const response = getBotResponse(message);
+            addMessage(response, false);
+        }, 1000 + Math.random() * 1000);
+    }
+
+    // Quick message
+    function sendQuickMessage(message) {
+        chatInput.value = message;
+        sendMessage();
+    }
+
+    // Enter to send
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // Focus input on load
+    chatInput.focus();
+</script>
+{% endblock %}

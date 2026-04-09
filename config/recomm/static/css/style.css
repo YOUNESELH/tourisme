@@ -1,0 +1,66 @@
+/* --- VARIABLES FIGMA --- */
+:root {
+    --primary-purple: #0040ff;
+    --primary-dark: #0040ff;
+    --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-light: #F9FAFB;
+    --radius-card: 20px;
+    --radius-btn: 14px;
+    --shadow-figma: 0 4px 25px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* --- RE-STYLISE LES COMPOSANTS --- */
+
+/* Fond de page style Figma */
+body {
+    background-color: var(--bg-light);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Cartes avec l'ombre douce Figma */
+.card-custom {
+    background: white;
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    box-shadow: var(--shadow-figma);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-custom:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-5px);
+}
+
+/* Bouton principal Violet */
+.btn-figma {
+    background-color: var(--primary-purple);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-btn);
+    font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-figma:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.02);
+}
+
+/* Le fameux dégradé Hero */
+.hero-gradient-section {
+    background: var(--gradient-main);
+    color: white;
+    border-radius: 0 0 30px 30px;
+}
+
+/* Badges de catégorie (Hôtel, Resto...) */
+.badge-figma {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
